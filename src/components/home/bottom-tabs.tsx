@@ -36,7 +36,10 @@ export function BottomTabs({ activeTab }: BottomTabsProps) {
   const active = activeTab ?? detectActiveTab(pathname);
 
   return (
-    <nav className="fixed bottom-0 left-0 right-0 z-50 bg-card border-t border-border">
+    <nav
+      className="fixed bottom-0 left-0 right-0 z-50 bg-card border-t border-border"
+      style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
+    >
       <div className="flex items-center justify-around px-2 py-2">
         {tabs.map((tab) => {
           const Icon = tab.icon;
@@ -59,8 +62,6 @@ export function BottomTabs({ activeTab }: BottomTabsProps) {
           );
         })}
       </div>
-      {/* Safe area padding for PWA */}
-      <div className="h-safe-area-inset-bottom bg-card" />
     </nav>
   );
 }

@@ -49,14 +49,18 @@ export default function BoardPage() {
       </main>
 
       {/* Floating write button */}
-      <Link
-        href="/board/write"
-        className="fixed bottom-24 right-1/2 translate-x-[212px] z-20 h-14 px-5 inline-flex items-center gap-2 rounded-full bg-primary text-primary-foreground shadow-lg shadow-primary/30 hover:bg-primary/90 active:scale-95 transition-all font-semibold"
-        aria-label="글쓰기"
-      >
-        <Pencil className="h-5 w-5" />
-        글쓰기
-      </Link>
+      <div className="fixed bottom-24 left-0 right-0 z-20 pointer-events-none">
+        <div className="relative max-w-[480px] mx-auto">
+          <Link
+            href="/board/write"
+            className="pointer-events-auto absolute right-4 h-14 px-5 inline-flex items-center gap-2 rounded-full bg-primary text-primary-foreground shadow-lg shadow-primary/30 hover:bg-primary/90 active:scale-95 transition-all font-semibold"
+            aria-label="글쓰기"
+          >
+            <Pencil className="h-5 w-5" />
+            글쓰기
+          </Link>
+        </div>
+      </div>
 
       <BottomTabs />
     </div>
