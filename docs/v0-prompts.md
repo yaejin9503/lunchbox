@@ -31,14 +31,14 @@ Component API constraints (our project uses Base UI under shadcn — NOT Radix):
 
 ### §1.1 v0 → Base UI 변환 체크리스트 (붙여넣은 코드 빌드 깨질 때 빠른 진단)
 
-| v0 출력 (Radix 스타일) | 우리 프로젝트 (Base UI) 변환 |
-|---|---|
-| `<Button asChild><Link href="...">...</Link></Button>` | `<Button render={<Link href="..." />} nativeButton={false}>...</Button>` |
-| `<PopoverTrigger asChild><Button>...</Button></PopoverTrigger>` | `<PopoverTrigger render={<Button.../>}>...</PopoverTrigger>` |
-| `<TabsTrigger asChild>...` | `<TabsTrigger render={<X/>}>` |
-| `<Select onValueChange={fn}>` | `<Select onValueChange={(v) => v && fn(v)}>` (null 가드) |
-| `<Calendar ... initialFocus />` | `initialFocus` prop 제거 |
-| `<Button variant="..." asChild>` (children에 `<a>`) | `<Button render={<a/>} nativeButton={false}>` |
+| v0 출력 (Radix 스타일)                                          | 우리 프로젝트 (Base UI) 변환                                             |
+| --------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| `<Button asChild><Link href="...">...</Link></Button>`          | `<Button render={<Link href="..." />} nativeButton={false}>...</Button>` |
+| `<PopoverTrigger asChild><Button>...</Button></PopoverTrigger>` | `<PopoverTrigger render={<Button.../>}>...</PopoverTrigger>`             |
+| `<TabsTrigger asChild>...`                                      | `<TabsTrigger render={<X/>}>`                                            |
+| `<Select onValueChange={fn}>`                                   | `<Select onValueChange={(v) => v && fn(v)}>` (null 가드)                 |
+| `<Calendar ... initialFocus />`                                 | `initialFocus` prop 제거                                                 |
+| `<Button variant="..." asChild>` (children에 `<a>`)             | `<Button render={<a/>} nativeButton={false}>`                            |
 
 > 사이트맵에 새 v0 화면 추가 시 1회만 grep으로 `asChild` 찾아서 위 표대로 치환하면 끝.
 
@@ -221,7 +221,7 @@ Use recharts library for charts.
 
 ---
 
-## §9. [공통] 초대 코드 가입 폼
+##
 
 ```
 Build a signup flow with invite code (2 steps).
